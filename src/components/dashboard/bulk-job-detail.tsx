@@ -11,6 +11,7 @@ import { AppRoutes } from "@/constants/routes";
 import { STATUS_ORDER, STATUS_STYLES } from "@/constants/status-styles";
 import {
   BulkJobStatus,
+  BULK_POLL_INTERVAL_MS,
   DEFAULT_LIST_NAME,
   RESULTS_FILTER_ALL,
   RESULTS_VISIBLE_STEP,
@@ -197,7 +198,7 @@ function RunningProgress({ job }: { job: BulkJobResponse }) {
             {job.totalProcessed.toLocaleString()} of {job.totalRecords.toLocaleString()} processed
           </p>
         </div>
-        <p className="text-xs text-muted-foreground">Updates every 2 seconds</p>
+        <p className="text-xs text-muted-foreground">Updates every {BULK_POLL_INTERVAL_MS / 1000} seconds</p>
       </div>
       <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-muted">
         <div

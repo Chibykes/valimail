@@ -26,7 +26,7 @@ export const BulkJobStatus = {
 
 export type BulkJobStatus = (typeof BulkJobStatus)[keyof typeof BulkJobStatus];
 
-export const BULK_POLL_INTERVAL_MS = 2000;
+export const BULK_POLL_INTERVAL_MS = 5_000;
 export const MAX_CONCURRENT_BULK_JOBS = 5;
 export const BULK_QUEUE_TICK_MS = 15_000;
 export const BULK_CLAIM_STALE_MS = 120_000;
