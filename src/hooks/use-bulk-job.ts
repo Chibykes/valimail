@@ -29,7 +29,7 @@ export function useBulkJobs() {
         (job) =>
           job.status === BulkJobStatus.PENDING || job.status === BulkJobStatus.RUNNING,
       );
-      return running ? BULK_POLL_INTERVAL_MS * 3 : false;
+      return running ? BULK_POLL_INTERVAL_MS : false;
     },
   });
 }

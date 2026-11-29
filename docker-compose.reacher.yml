@@ -9,7 +9,7 @@ x-reacher-common-env: &reacher-common-env
   RCH__HEADER_SECRET: ${REACHER_HEADER_SECRET:-}
   RCH__HELLO_NAME: ${RCH__HELLO_NAME:-chibykes.dev}
   RCH__FROM_EMAIL: ${RCH__FROM_EMAIL:-hello@chibykes.dev}
-  RCH__SMTP_TIMEOUT: ${RCH__SMTP_TIMEOUT:-25}
+  RCH__SMTP_TIMEOUT: ${RCH__SMTP_TIMEOUT:-45}
   RCH__WORKER__ENABLE: "true"
   RCH__WORKER__RABBITMQ__URL: amqp://reacher:reacher@reacher-rabbitmq:5672
   RCH__WORKER__RABBITMQ__CONCURRENCY: "5"
@@ -51,7 +51,7 @@ services:
     volumes:
       - reacher-postgres-data:/var/lib/postgresql/data
 
-  # HTTP API (+ consumer) — proxy 1. Published on loopback for host `pnpm dev`.
+  # HTTP API (+ consumer) — fastest proxy. Published on loopback for host `pnpm dev`.
   reacher:
     image: reacherhq/backend:v0.11.9
     platform: linux/amd64
@@ -60,10 +60,10 @@ services:
       - "127.0.0.1:${REACHER_PORT:-8080}:8080"
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-validation-service
-      RCH__PROXY__HOST: "103.119.1.160"
-      RCH__PROXY__PORT: "5555"
+      RCH__PROXY__HOST: "95.165.145.240"
+      RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
         condition: service_healthy
@@ -87,10 +87,10 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w2
-      RCH__PROXY__HOST: "172.81.111.156"
-      RCH__PROXY__PORT: "10001"
+      RCH__PROXY__HOST: "95.78.118.172"
+      RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
         condition: service_healthy
@@ -109,9 +109,9 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w3
-      RCH__PROXY__HOST: "209.50.255.91"
+      RCH__PROXY__HOST: "83.221.222.194"
       RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
@@ -131,10 +131,10 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w4
-      RCH__PROXY__HOST: "45.74.31.42"
-      RCH__PROXY__PORT: "4089"
+      RCH__PROXY__HOST: "95.64.183.46"
+      RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
         condition: service_healthy
@@ -153,9 +153,9 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w5
-      RCH__PROXY__HOST: "103.124.172.134"
+      RCH__PROXY__HOST: "220.158.232.118"
       RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
@@ -175,9 +175,9 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w6
-      RCH__PROXY__HOST: "59.11.209.162"
+      RCH__PROXY__HOST: "209.50.255.91"
       RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
@@ -197,10 +197,10 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w7
-      RCH__PROXY__HOST: "31.56.19.26"
-      RCH__PROXY__PORT: "1080"
+      RCH__PROXY__HOST: "114.132.150.86"
+      RCH__PROXY__PORT: "10808"
     depends_on:
       reacher-rabbitmq:
         condition: service_healthy
@@ -219,10 +219,10 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w8
-      RCH__PROXY__HOST: "113.249.111.67"
-      RCH__PROXY__PORT: "1080"
+      RCH__PROXY__HOST: "46.174.121.3"
+      RCH__PROXY__PORT: "8090"
     depends_on:
       reacher-rabbitmq:
         condition: service_healthy
@@ -241,207 +241,9 @@ services:
     restart: unless-stopped
     environment:
       <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
+      RUST_LOG: ${RUST_LOG:-reacher=debug}
       RCH__BACKEND_NAME: valimail-reacher-w9
-      RCH__PROXY__HOST: "46.174.121.3"
-      RCH__PROXY__PORT: "8090"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-10:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w10
-      RCH__PROXY__HOST: "2.63.188.78"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-11:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w11
-      RCH__PROXY__HOST: "203.189.155.68"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-12:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w12
-      RCH__PROXY__HOST: "85.113.43.181"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-13:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w13
-      RCH__PROXY__HOST: "188.187.142.165"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-14:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w14
-      RCH__PROXY__HOST: "94.19.3.249"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-15:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w15
-      RCH__PROXY__HOST: "84.42.63.113"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-16:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w16
-      RCH__PROXY__HOST: "95.3.92.2"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-17:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w17
-      RCH__PROXY__HOST: "79.134.4.192"
-      RCH__PROXY__PORT: "1080"
-    depends_on:
-      reacher-rabbitmq:
-        condition: service_healthy
-      reacher-postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "nc -z -w 2 127.0.0.1 8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
-
-  reacher-worker-18:
-    image: reacherhq/backend:v0.11.9
-    platform: linux/amd64
-    restart: unless-stopped
-    environment:
-      <<: *reacher-common-env
-      RUST_LOG: ${RUST_LOG:-reacher=info}
-      RCH__BACKEND_NAME: valimail-reacher-w18
-      RCH__PROXY__HOST: "212.33.250.53"
+      RCH__PROXY__HOST: "109.195.183.123"
       RCH__PROXY__PORT: "1080"
     depends_on:
       reacher-rabbitmq:
